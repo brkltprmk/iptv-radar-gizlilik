@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPTV Radar — Gizlilik Politikası</title>
+<meta name="description" content="IPTV Radar Android uygulamasının gizlilik politikası. Uygulama hiçbir veri toplamaz.">
+<link rel="canonical" href="https://brkltprmk.github.io/iptv-radar-gizlilik/">
+<link rel="alternate" hreflang="en" href="https://brkltprmk.github.io/iptv-radar-gizlilik/en/">
+<link rel="alternate" hreflang="tr" href="https://brkltprmk.github.io/iptv-radar-gizlilik/">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div class="sayfa">
+<header>
+  <div class="ust">
+    <p class="marka">IPTV Radar</p>
+    <a class="dil" href="en/">English &rarr;</a>
+  </div>
+  <h1>Gizlilik Politikası</h1>
+  <p class="tarih">Son güncelleme: 27 Aralık 2026 &middot; Uygulama kimliği: <code>com.anatolica.iptvradar</code></p>
+</header>
+
+<div class="ozet">
+<p><strong>IPTV Radar hiçbir veri toplamıyor.</strong> Geliştiriciye giden tek bir istek yok. Analitik aracı, çökme bildirimi, reklam ağı ve takip kodu bulunmuyor. Uygulama yalnızca <strong>senin girdiğin</strong> IPTV paneliyle konuşuyor; başka hiçbir sunucuyla bağlantı kurmuyor.</p>
+<p>Uygulamanın ürettiği her şey cihazında kalıyor ve uygulamayı kaldırdığında siliniyor.</p>
+</div>
+
+<h2>Cihazında ne saklanıyor</h2>
+
+<h3>Şifreli depoda (Android Keystore destekli)</h3>
+<ul>
+  <li><strong>Panel bağlantı linkin</strong> — kullanıcı adın ve parolan dahil</li>
+  <li><strong>Ebeveyn kilidi PIN'in</strong> (koyduysan)</li>
+  <li>Ebeveyn kilidinin açık mı kapalı mı olduğu bilgisi</li>
+</ul>
+<p>Bu değerler Android'in güvenli depolama katmanında (<code>EncryptedSharedPreferences</code>) tutuluyor; cihaz yedeklerine ve cihazdan cihaza aktarıma dahil edilmiyor.</p>
+
+<h3>Uygulamanın özel veritabanında</h3>
+<ul>
+  <li>Panelden indirdiğin katalog: kanal, film ve dizi adları, kategoriler, afiş adresleri</li>
+  <li>İzleme geçmişin ve her içerikte kaldığın saniye</li>
+  <li>İzlenecekler listen</li>
+  <li>Yayın akışı (EPG), bölüm listeleri ve künye bilgisi için önbellek</li>
+  <li>Abonelik durumun: kullanıcı adın, aboneliğin bitiş tarihi, izin verilen bağlantı sayısı</li>
+</ul>
+<p>Bu veritabanı uygulamanın özel klasöründe duruyor; başka uygulamalar okuyamıyor ve sistem yedeğine dahil edilmiyor.</p>
+
+<h2>Cihazından ne çıkıyor</h2>
+
+<h3>Kendi paneline</h3>
+<p>Uygulama panelden içerik listesi ve akış istediğinde, panelin gerektirdiği gibi <strong>kullanıcı adını ve parolanı her istekte gönderiyor.</strong></p>
+<blockquote>
+<p><strong>Önemli:</strong> IPTV panellerinin büyük çoğunluğu düz <code>http</code> konuşuyor; panelin <code>https</code> desteklemiyorsa kullanıcı adın ve parolan <strong>şifrelenmemiş</strong> olarak gidiyor. Bu, uygulamanın bir tercihi değil panelin yapılandırması; aynı ağdaki biri trafiği okuyabilir. Panelinin <code>https</code> adresi varsa onu kullanmanı öneririz.</p>
+</blockquote>
+<p>Bu veri <strong>senin kendi sağlayıcına</strong> gidiyor. Geliştiricinin bu trafiğe erişimi yok ve bu verinin ne yapıldığı sağlayıcının kendi gizlilik politikasına tabi.</p>
+
+<h3>Harici oynatıcıya</h3>
+<p>"Başka bir oynatıcıda aç" düğmesine bastığında, akış adresi seçtiğin oynatıcı uygulamasına veriliyor. <strong>Bu adres kullanıcı adını ve parolanı içeriyor</strong> — oynatıcının akışı açabilmesi için bu kaçınılmaz. Seçtiğin oynatıcının bu adresle ne yaptığı onun kendi gizlilik politikasına tabi.</p>
+
+<h3>Fragman bağlantısına</h3>
+<p>Bir içeriğin fragmanına dokunduğunda bağlantı cihazının tarayıcısında veya YouTube uygulamasında açılıyor. O noktadan sonra YouTube'un kendi gizlilik politikası geçerli. Uygulama fragman adresini panelden alıyor, YouTube'a kendisi hiçbir şey göndermiyor.</p>
+
+<h3>Senin başlattığın yedekleme</h3>
+<p>Ayarlar'daki "Yedek al" seçeneği, izlenecekler listeni ve izleme geçmişini (içerik adları dahil) bir JSON dosyasına yazıp Android'in paylaşım penceresini açıyor. Dosyanın nereye gideceğine <strong>sen</strong> karar veriyorsun. Paylaşım penceresi kapandıktan sonra geçici dosya siliniyor. Bu dosya panel parolanı içermiyor.</p>
+
+<h2>Hangi izinleri istiyor</h2>
+<table>
+<thead><tr><th>İzin</th><th>Niçin</th></tr></thead>
+<tbody>
+<tr><td><code>INTERNET</code></td><td>Panele bağlanmak ve yayını açmak</td></tr>
+<tr><td><code>ACCESS_<wbr>NETWORK_<wbr>STATE</code></td><td>Ağ durumunu okumak</td></tr>
+<tr><td><code>FOREGROUND_<wbr>SERVICE</code><br><code>FOREGROUND_<wbr>SERVICE_<wbr>MEDIA_<wbr>PLAYBACK</code></td><td>Uygulama arka plandayken sesin devam etmesi</td></tr>
+</tbody>
+</table>
+<p>Başka izin istenmiyor. Konum, kişiler, kamera, mikrofon, rehber ve dosya erişimi yok.</p>
+
+<h2>Verini nasıl silersin</h2>
+<ul>
+  <li><strong>Ayarlar &rarr; "Çıkış yap ve katalogu sil"</strong> — panel bağlantısını, katalogu, geçmişi ve listeyi siler.</li>
+  <li><strong>Ayarlar &rarr; Veri temizliği</strong> — izleme geçmişini veya izlenecekler listesini ayrı ayrı siler.</li>
+  <li><strong>Uygulamayı kaldırmak</strong> — cihazdaki her şeyi siler.</li>
+</ul>
+<p>Geliştiricide senin hiçbir verin bulunmadığı için silinmesini isteyeceğin bir kayıt da yok.</p>
+
+<h2>Çocuklar</h2>
+<p>Uygulama çocuklara yönelik değildir. Gösterdiği içerik tamamen <strong>senin girdiğin panelden</strong> geliyor; panelinde yetişkin kategorileri varsa bunlar listelerde görünebilir. Ayarlar'daki ebeveyn kilidi bu kategorileri gizlemeye ve PIN ile kilitlemeye yarıyor.</p>
+
+<h2>İçerik hakkında</h2>
+<p>IPTV Radar bir <strong>oynatıcıdır</strong>. Hiçbir içerik barındırmaz, sağlamaz, dağıtmaz veya önermez; herhangi bir kanal listesi, abonelik ya da yayın kaynağıyla bağı yoktur. Uygulamada görünen her şey kullanıcının kendi girdiği, kendi lisanslı aboneliğine ait panelden gelir. İçeriğe erişim hakkının kullanıcıda olması kullanıcının sorumluluğundadır.</p>
+
+<h2>Değişiklikler</h2>
+<p>Bu politika değişirse yukarıdaki "Son güncelleme" tarihi güncellenir ve yeni sürüm bu adreste yayımlanır.</p>
+
+<h2>İletişim</h2>
+<p>Gizlilikle ilgili sorular için <a href="https://github.com/brkltprmk/iptv-radar-gizlilik/issues">bu deponun Issues sayfasından</a> bir kayıt açabilirsin.</p>
+
+<footer>IPTV Radar &middot; Gizlilik Politikası &middot; 27 Aralık 2026</footer>
+</div>
+</body>
+</html>

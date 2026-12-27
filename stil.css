@@ -1,0 +1,43 @@
+/* IPTV Radar gizlilik sayfası — uygulamanın kendi paletiyle aynı. */
+:root {
+  --bg: #0B0B0E; --surface: #15151A; --surface-alt: #1E1E26;
+  --border: #26262F; --text: #F4F4F7; --muted: #8E8E9C; --accent: #E5B567;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg); color: var(--text); margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px; line-height: 1.65;
+}
+.sayfa { max-width: 720px; margin: 0 auto; padding: 32px 20px 72px; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 28px; }
+.ust { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.marka { font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0; }
+.dil { color: var(--muted); font-size: 14px; text-decoration: none; border: 1px solid var(--border); border-radius: 999px; padding: 4px 14px; white-space: nowrap; }
+.dil:hover { color: var(--text); border-color: var(--accent); }
+h1 { font-size: 29px; line-height: 1.25; margin: 18px 0 6px; }
+.tarih { color: var(--muted); font-size: 14px; margin: 0; }
+h2 { font-size: 21px; margin: 40px 0 10px; }
+h3 { font-size: 17px; margin: 26px 0 6px; color: var(--accent); }
+p, li { color: #DCDCE4; }
+a { color: var(--accent); }
+ul { padding-left: 22px; }
+li { margin: 6px 0; }
+.ozet { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin: 24px 0; }
+.ozet p:first-child { margin-top: 0; } .ozet p:last-child { margin-bottom: 0; }
+blockquote {
+  background: var(--surface-alt); border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0; margin: 20px 0; padding: 14px 18px;
+}
+blockquote p:first-child { margin-top: 0; } blockquote p:last-child { margin-bottom: 0; }
+table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 15px; }
+th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+th { background: var(--surface); font-weight: 700; }
+code { background: var(--surface-alt); border-radius: 5px; padding: 1px 6px; font-size: .88em; }
+/* FOREGROUND_SERVICE_MEDIA_PLAYBACK gibi uzun izin adlari tabloyu telefon
+   genisliginde tasiriyordu: kirilmaya izin ver. */
+code { overflow-wrap: anywhere; }
+td, th { overflow-wrap: anywhere; }
+footer { border-top: 1px solid var(--border); margin-top: 48px; padding-top: 18px; color: var(--muted); font-size: 14px; }
+@media (max-width: 480px) { body { font-size: 16px; } h1 { font-size: 25px; } .sayfa { padding: 24px 16px 56px; } }

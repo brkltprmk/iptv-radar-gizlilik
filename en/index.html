@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPTV Radar — Privacy Policy</title>
+<meta name="description" content="Privacy policy for the IPTV Radar Android app. The app collects no data.">
+<link rel="canonical" href="https://brkltprmk.github.io/iptv-radar-gizlilik/en/">
+<link rel="alternate" hreflang="tr" href="https://brkltprmk.github.io/iptv-radar-gizlilik/">
+<link rel="alternate" hreflang="en" href="https://brkltprmk.github.io/iptv-radar-gizlilik/en/">
+<link rel="stylesheet" href="../stil.css">
+</head>
+<body>
+<div class="sayfa">
+<header>
+  <div class="ust">
+    <p class="marka">IPTV Radar</p>
+    <a class="dil" href="../">Türkçe &rarr;</a>
+  </div>
+  <h1>Privacy Policy</h1>
+  <p class="tarih">Last updated: 27 December 2026 &middot; Application ID: <code>com.anatolica.iptvradar</code></p>
+</header>
+
+<div class="ozet">
+<p><strong>IPTV Radar collects no data.</strong> Not a single request goes to the developer. There is no analytics tool, no crash reporting, no ad network and no tracking code. The app talks only to the IPTV panel <strong>you</strong> enter; it connects to no other server.</p>
+<p>Everything the app produces stays on your device and is deleted when you uninstall it.</p>
+</div>
+
+<h2>What is stored on your device</h2>
+
+<h3>In encrypted storage (backed by the Android Keystore)</h3>
+<ul>
+  <li><strong>Your panel connection link</strong> — including your username and password</li>
+  <li><strong>Your parental lock PIN</strong> (if you set one)</li>
+  <li>Whether the parental lock is on or off</li>
+</ul>
+<p>These are kept in Android's secure storage layer (<code>EncryptedSharedPreferences</code>) and are excluded from device backups and device-to-device transfer.</p>
+
+<h3>In the app's private database</h3>
+<ul>
+  <li>The catalog downloaded from your panel: channel, film and series names, categories, poster addresses</li>
+  <li>Your watch history and the exact second you stopped at</li>
+  <li>Your watchlist</li>
+  <li>Caches for the programme guide (EPG), episode lists and metadata</li>
+  <li>Your subscription status: username, expiry date, allowed connection count</li>
+</ul>
+<p>This database lives in the app's private folder, cannot be read by other apps, and is excluded from system backup.</p>
+
+<h2>What leaves your device</h2>
+
+<h3>To your own panel</h3>
+<p>When the app requests a catalog or a stream, it sends <strong>your username and password with every request</strong>, as the panel protocol requires.</p>
+<blockquote>
+<p><strong>Important:</strong> the great majority of IPTV panels speak plain <code>http</code>. If your panel does not support <code>https</code>, your username and password travel <strong>unencrypted</strong>. This is the panel's configuration, not a choice the app makes; anyone on the same network could read that traffic. If your panel has an <code>https</code> address, we recommend using it.</p>
+</blockquote>
+<p>This data goes to <strong>your own provider</strong>. The developer has no access to that traffic, and what happens to the data there is governed by your provider's own privacy policy.</p>
+
+<h3>To an external player</h3>
+<p>When you tap "Open in another player", the stream address is handed to the player app you choose. <strong>That address contains your username and password</strong> — unavoidable, since the player needs it to open the stream. What the chosen player app does with it is governed by its own privacy policy.</p>
+
+<h3>To a trailer link</h3>
+<p>Tapping a title's trailer opens the link in your browser or the YouTube app. From that point YouTube's own privacy policy applies. The app takes the trailer address from your panel and sends nothing to YouTube itself.</p>
+
+<h3>Backups you start yourself</h3>
+<p>"Export backup" in Settings writes your watchlist and watch history (including title names) to a JSON file and opens Android's share sheet. <strong>You</strong> decide where that file goes. The temporary file is deleted once the share sheet closes. The file does not contain your panel password.</p>
+
+<h2>Permissions requested</h2>
+<table>
+<thead><tr><th>Permission</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><code>INTERNET</code></td><td>Connect to the panel and open the stream</td></tr>
+<tr><td><code>ACCESS_<wbr>NETWORK_<wbr>STATE</code></td><td>Read network status</td></tr>
+<tr><td><code>FOREGROUND_<wbr>SERVICE</code><br><code>FOREGROUND_<wbr>SERVICE_<wbr>MEDIA_<wbr>PLAYBACK</code></td><td>Keep audio playing while the app is in the background</td></tr>
+</tbody>
+</table>
+<p>No other permission is requested. There is no access to location, contacts, camera, microphone or files.</p>
+
+<h2>How to delete your data</h2>
+<ul>
+  <li><strong>Settings &rarr; "Sign out and delete catalog"</strong> — removes the panel connection, catalog, history and list.</li>
+  <li><strong>Settings &rarr; Data cleanup</strong> — removes watch history or the watchlist separately.</li>
+  <li><strong>Uninstalling the app</strong> — removes everything on the device.</li>
+</ul>
+<p>Since the developer holds none of your data, there is no record to request the deletion of.</p>
+
+<h2>Children</h2>
+<p>The app is not directed at children. Everything it displays comes from <strong>the panel you enter</strong>; if your panel carries adult categories, they can appear in the lists. The parental lock in Settings hides those categories and locks them behind a PIN.</p>
+
+<h2>About content</h2>
+<p>IPTV Radar is a <strong>player</strong>. It hosts, supplies, distributes and recommends no content, and has no affiliation with any channel list, subscription or broadcast source. Everything shown in the app comes from the panel the user enters, belonging to the user's own licensed subscription. It is the user's responsibility to hold the right to access that content.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the "Last updated" date above is revised and the new version is published at this address.</p>
+
+<h2>Contact</h2>
+<p>For privacy questions, please open an issue on <a href="https://github.com/brkltprmk/iptv-radar-gizlilik/issues">this repository's Issues page</a>.</p>
+
+<footer>IPTV Radar &middot; Privacy Policy &middot; 27 December 2026</footer>
+</div>
+</body>
+</html>
